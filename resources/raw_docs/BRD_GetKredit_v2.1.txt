@@ -1,0 +1,327 @@
+GetKredit
+Business Requirements
+Document (BRD)
+
+-----------------------------
+
+Real Estate & Credit Management Platform
+
+Document Version: 1.0
+Date: April 2026
+Prepared By: GetKredit Product Team
+Document Status: Draft - Pending Client Review
+
+CONFIDENTIALThis document is intended solely for the client stakeholders. Unauthorised distribution is strictly prohibited.
+1. Document Information
+
+AttributeDetailsDocument TitleBusiness Requirements Document - GetKredit PlatformVersion2.1StatusFinal - Updated per Client Review (April 2026)DateApril 2026Prepared ByGetKredit Product TeamReviewed ByTBDApproved ByTBDClassificationConfidential
+1.1 Version History
+VersionDateAuthorDescription1.0April 2026GetKredit Product TeamInitial BRD - derived from FSD v1.02.0April 16, 2026GetKredit Product TeamUpdated to reflect FSD v2.0: added Developer Onboarding, Project Onboarding, APF Process, Home Loan, Calling Process, Feedback Tracking workflows; Bank/FI Portal (Phase 2); APF renamed to Approved Project Finance; Zoho reporting; updated glossary2.1April 21, 2026GetKredit Product TeamUpdated per client review comments (Ankit Jain, Mayank Arora, Mangala Belliappa): revised role descriptions, scope, objectives, functional requirements, Bank Portal, and added Accounts & Billing module
+2. Executive Summary
+GetKredit is a comprehensive real estate and credit management platform built to streamline the entire lifecycle of property sales - from developer onboarding and project approval financing (APF) to sales lead management, customer acquisition, home loan facilitation, broker collaboration, and team performance management. It serves as a centralised hub connecting developer organisations, internal Business Development and Credit teams, sales managers, sales executives, brokers, empanelled banks and financial institutions, their DD agencies, and end-user customers.
+
+This BRD defines the high-level business needs, objectives, scope, user roles, functional requirements, and constraints for the platform. It is intended for client stakeholders, product owners, and business decision-makers. It is distinct from the Full Specification Document (FSD v2.0), which provides the detailed technical and functional specification for development teams.
+
+ObjectiveDescriptionCentralisationSingle source of truth for project MIS, unsold inventory, lead status, customer data, and APF tracking across all stakeholder roles.Developer & Project OnboardingStructured workflows for onboarding developer groups and their projects, including enterprise data collection, due diligence facilitation, document upload, and query management.APF ManagementDecision-making on which Banks / FIs to approach, through bank/FI database management and due diligence with empanelled Banks / FIs and their respective DD agencies, APF issuance.Home Loan ManagementGetting offers from approved APF Banks / FIs for Home Loan customers, home loan lead management, processing, and disbursement tracking.Calling Process & PerformanceStructured customer calling with TAT tracking, call quality analysis, SM performance metrics, and feedback-driven conversion strategy - please refer to the detailed process that has already been shared with the team.EfficiencyAutomate team member assignment, broker onboarding, and lead lifecycle management to reduce manual overhead.Performance TrackingReal-time visibility into sales targets and individual/team performance metrics including qualitative ratings.Quality ControlSales Manager review and rating system for Sales Executive performance; structured feedback tracking for customer experience.ComplianceSupport RERA-compliant project documentation, DSA agreement management, and regulatory workflows.
+3. Project Scope
+3.1 In-Scope
+The following functional areas are included within the scope of the GetKredit platform:
+• Lead Management - end-to-end lifecycle tracking from enquiry to booking confirmation
+• Developer Group Data Management - developer background profiling, enterprise data collection, and portal onboarding
+• Project Management - multi-step project creation, inventory management, payment plans, Project Marketing, and construction updates
+• Customer Management - post-booking customer profiling (including CIBIL), payment tracking, query management, documentation (allotment letters, BBA, payment receipts, etc.), customer intimations (demands), specific customer marketing, home loan management, query management with banks, and payment settlement
+• User & Team Management - user onboarding, role and target assignment, To-Do Management (everyday tracking through calendar), performance tracking (qualitative and quantitative) for Developer and Internal Module
+• Broker Management - broker onboarding (company / individual and sub-brokers), broker activity tracking, brokerage and incentive management
+• Approval Workflows - structured booking/change/cancellation approval flows with remark system
+• Task Management (Todo) - task creation, calendar integration, priority tracking
+• Targets Module - sales target setting, assignment, and progress monitoring
+• MIS & Reporting - management information dashboards and exportable reports
+• Approved Project Finance (APF) - bank/FI selection and database management, due diligence coordination, APF approval workflows, and post-APF tracking
+• Master Data Configuration - admin-controlled master data for countries, cities, roles, etc.
+• Role-based Access Control - granular access control matrix for all platform modules
+• Developer Onboarding - structured process for onboarding new developer groups to the platform
+• Home Loan Process - end-to-end customer calling, CIBIL and other profiling, FI selection, and loan disbursement tracking
+• Calling Process & Analysis - structured call tracking, TAT measurement, SM performance analysis, and feedback tracking
+
+3.2 Out-of-Scope (Phase 1)
+The following items are explicitly excluded from Phase 1 of the platform:
+• Native mobile applications (iOS / Android) - web-responsive only in Phase 1
+• Offline mode or progressive web app capabilities
+• Advanced AI/ML features - lead scoring, churn prediction, recommendation engine
+• CRM integrations (Salesforce, HubSpot, etc.)
+• Automated drip campaigns and email marketing automation
+• Multi-language / internationalisation (i18n) support
+• Advanced fuzzy / phonetic search capabilities
+• Comprehensive audit trail (full change history)
+• Technical Due Diligence (DD) and Legal DD roles - deferred to Phase 2
+
+4. Stakeholders & User Roles
+4.1 Phase 1 - External Roles
+External roles represent users from developer / builder organisations and brokerage firms.
+
+RoleDescriptionPrimary ResponsibilitiesAdminDeveloper / builder organisation administratorProject management, user onboarding, broker management, approvals, MIS, APF, master data configuration, uploading construction statusSales ManagerTeam lead managing Sales ExecutivesLead assignment, team performance tracking (qualitative and quantitative), broker management, project visibility, qualitative feedback, assigning To-Dos for sales executives (including APF arrival process handling), uploading construction statusSales ExecutiveFront-line sales representativeLead management, customer follow-ups, assisting GK team with APF approvals (documentation to approval letter), arranging/conducting site visits, deal closures, personal performance tracking, working on To-Dos and query management with sales admin/manager, customers, and banksBroker AdminBrokerage team administratorManaging broker team members, lead tracking, project / unit access, assigning targets, performance tracking of individual brokers, customer relationshipsBroker ARAccounts & Receivables within a brokerageLead tracking, project visibility, target monitoring, task managementBroker IndividualIndependent brokerOwn lead and unit/project management, brokerage activities, customer management
+4.2 Phase 1 - Internal Roles
+Internal roles represent GetKredit's own operational staff.
+
+RoleDescriptionPrimary ResponsibilitiesSuper AdminFull-access platform administratorSystem configuration, user management (login creation, dashboard configuration, visibility settings per user), master data, approvals, invoicing, incentives, and overall platform governanceBD ManagerBusiness Development ManagerMeeting developer groups for mandate (lead generation), negotiating and signing mandate letters, assigning developer onboarding process to BD Executive, assigning project onboarding process to BD Executive, once developer and project is onboarded assigning APF process to the GK operations/credit team, project insurance management, team oversight, raising queries to developers on APF and insurance documentsBD ExecutiveBusiness Development ExecutiveDeveloper onboarding, project onboarding, liaising with Developer SPOC (can be Sales Manager or Sales Executive) to get the developer and project onboarded efficiently, assisting the GK credit team for APF processing, project insurance tracking, raising queries to Developer SPOC on APF and insurance documents (the GK credit team may require extra documents/info for APF approval, which is when they raise a query to the BD Executive who then liaises with the Developer SPOC to get queries resolved)Credit Rep (CR)Credit RepresentativeBank/FI research and database creation/updation, managing the APF process in entirety (with assistance from BD Executive/Manager as applicable), home loan processing, APF summary review and ensuring APF renewals, credit risk assessment, top banks monitoringHRHuman ResourcesTeam onboarding, resource tracking, asset management, exit management, organisation tree maintenance, appraisal management
+4.3 Accounts & Billing
+The Accounts & Billing module is an internal module for GetKredit's finance team to manage invoicing, fee collection, and reconciliation of payments from banks/FIs and developers.
+• Invoice generation against Banks/FIs as per DSA agreement upon home loan disbursement
+• Invoice generation for developer services as per engagement/mandate letter terms
+• Fee collection tracking - outstanding, received, and overdue billing records
+• Reconciliation of DSA payouts against loan disbursement data from the Home Loan module
+• Integration with the APF module to link APF approval events to billing triggers
+• Invoice history and audit trail accessible to Super Admin and Finance team
+• Developer Tally integration - potential future integration with Developer's Tally for automated reconciliation (to be evaluated)
+
+4.4 Phase 2 - Planned Roles & Modules
+Role / ModuleTypeDescriptionTechnical DDExternal RoleTechnical due diligence - compliance with all regulatory and statutory approvals (including but not limited to RERA compliance), construction status verification at regular intervalsLegal DDExternal RoleLegal due diligence - land title flows, ownership document verification, overseeing regulatory compliance (with deeper view handled by the Technical DD consultant)Bank / Financial Institution PortalExternal RoleDedicated self-service portal allowing empanelled banks and financial institutions to publish and manage home loan interest rates, loan products, and promotional offers directly on the GetKredit platformBank RepresentativeExternal Role (Phase 2)Bank or FI staff member who manages their institution's listings on the platform - publishing rates, loan products, offers, and raising queries on APF / home loan processing and insurance documents shared by developers
+5. Functional Requirements
+5.1 Dashboard
+Every role has access to a personalised Dashboard that displays a calendar with To-Dos, role-specific key performance indicators (KPIs), and quick-action shortcuts. The Dashboard must:
+• Display statistics cards relevant to the logged-in user's role (e.g., lead counts, task summaries, revenue targets)
+• Provide quick-action buttons for the most common workflows (add lead, add task, send query, self notes/To-Dos, etc.)
+• Show a recent activity feed for contextual awareness
+• Render data visualisations (charts/graphs) appropriate to the user's permissions
+
+5.2 Lead Management
+The Lead Management module is a core module accessible to all external roles and internal BD roles. Note: a Remarks field must be present at each lifecycle stage milestone in all applicable wireframes. The system must also support multiple meetings and site visits per lead. It must support the following capabilities:
+
+Lead Lifecycle Stages
+StageDescriptionInterestedInitial lead created - awaiting first contactMeeting DoneFirst meeting completedSite VisitPhysical or virtual site visit conductedNegotiation / Unit HoldActive pricing and terms negotiation. Note: a unit hold / soft block mechanism is required at this stage so the specific unit is not available to other customers, GK team, or the developer team until it is either booked or released.Booking CreatedBooking initiated, pending approvalBooking ConfirmedBooking approved and finalisedFailed LeadLead dropped at any stage (reason required)
+Key Lead Capabilities
+• Create new leads with full customer demographic and contact details
+• Assign leads to Sales Manager and Sales Executive (end-user/customer leads are assigned by Sales Manager to Sales Executives; admin can assign developer/project leads to Sales Managers)
+• Filter leads by geography, source, status, category (Hot/Warm/Cold), and resident status
+• Schedule follow-ups, meetings (in-person/virtual), and site visits with calendar reminders
+• Add notes and attach supporting files at any stage
+• Add co-owners to a lead with full KYC documentation (Aadhaar, PAN, DL, Passport)
+• Update lead status with an activity timeline for full interaction history
+• Transfer leads between executives (e.g., on user removal from team)
+
+5.3 Project Management
+The Project Management module enables Admin users to create and manage real estate projects through a multi-step wizard. The module must support:
+• A 4-step project creation wizard: Project Information ? Construction ? Configuration ? Documents
+• Interactive Google Maps integration for precise project geo-location (latitude/longitude auto-population)
+• RERA registration details including promoter and project RERA numbers, certificates, and revised RERA support
+• Tower and floor inventory configuration: tower name, floors, units per floor, lift details
+• Unit plan configuration by BHK type with saleable area (sqft/sqm)
+• Parking configuration supporting multiple types (mechanical, open, stacked)
+• Flexible document management: technical approval documents, land documents, legal documents, booking documents, and post-booking documents
+• Payment plan configuration: installment schedules, down payment plans, pricing structures
+• Construction progress updates with timeline milestones per tower
+• Role-based viewing access - Sales Managers and Executives can view specific project info and inventory which is intended for them
+
+5.4 Customer Management
+The Customers module manages confirmed bookings and post-sales relationships. Requirements include:
+• Customer profile creation including CIBIL and other profiling
+• Maintain a searchable and filterable customer database (by date range, unit type, payment amounts)
+• Display complete customer profiles including payment history and outstanding balances
+• Track payment plan details with amounts payable, paid, and pending
+• All demand letters and demands raised for the respective unit to be done through the software
+• Unit layout display within the customer profile
+• All documentation to be signed between the customer, developer, and bank (booking form, allotment letter, BBA, TPA, conveyance deed) managed within the platform
+• Cross-selling of other financial products to customers
+• Support full and final settlement processing
+
+5.5 Broker Management
+The Broker module supports the Admin and Sales Manager in managing broker relationships:
+• Broker onboarding with company / individual broker profile creation and sub-brokers under the broker
+• Broker listing with searchable and filterable views
+• Brokerage activity tracking for Broker Admin and Broker Individual users
+• Brokerage / Incentive and commission management for brokerage roles
+
+5.6 Team Management
+The My Team module supports Sales Managers and Broker Admins in managing their direct reports:
+• Visual performance dashboards (pie and bar charts) showing target achievement per team member
+• Add/assign Sales Executives to a Sales Manager's team
+• Provide qualitative and quantitative performance feedback to Sales Executives
+• Filter team members by geography, date, and demographics
+• Transfer leads when removing a team member (transfer can be of the entire data set for a Sales Executive)
+• Query Management - team management includes structured query management between managers and executives
+
+5.7 Approval Workflow
+The Approval module provides a structured request-approval mechanism for Admin users:
+• Review pending booking, change, and cancellation requests
+• Filter approvals by requester role, requester, request type, date, and status
+• Actions available: Approve, Reject, or mark as To Be Reviewed
+• Mandatory remark field for all approval decisions (max 500 characters)
+• Status visibility for requesters via the Requests module
+
+5.8 Task Management (Todo)
+The Todo module provides a task management system with calendar integration, available to all roles:
+• Create tasks assignable to self, other individuals, or entire roles
+• Set priority levels: High, Medium, Low
+• Define start and end dates with time and optional reminder notifications
+• Filter tasks by priority, status (Open, Closed, Overdue), and assignee role
+• Calendar view for time-based task planning - this should be the first screen visible when a user logs in
+• Tasks assignable to self or others directly from the Dashboard
+
+5.9 Targets Module
+The Targets module supports target setting and progress tracking across Sales, Broker, and BD roles:
+• Define and assign sales targets at individual and team levels
+• Track progress against targets in real time
+• Accessible to Sales Managers, Sales Executives, Broker Admin, Broker AR, and BD teams (targets are allocated to each separately)
+
+5.10 MIS - Management Information System
+The MIS module provides a role-specific analytics dashboard within the platform. Note: Basic data reports are created within the GetKredit platform. Formal reporting via Zoho Analytics or another suitable tool is being evaluated and the final decision is pending - the platform will expose data endpoints for integration once the reporting tool is confirmed.
+• Role-specific MIS dashboards with key operational metrics (leads, conversions, targets, brokerage activity)
+• Access controlled by role - available to Admin, Broker Admin, Broker AR, and Broker Individual
+• Data visualisations (charts and summary cards) for in-platform visibility
+• All formal report generation, scheduling, and export capabilities are managed via Zoho Analytics - platform will expose data endpoints for Zoho integration where required
+
+5.11 Approved Project Finance (APF) & Insurance Documents
+The APF module manages the end-to-end Approved Project Finance workflow - getting banks and financial institutions (FIs) to formally approve financing for a developer's project. It also covers project insurance document management and a multi-way query mechanism between banks, their respective DD agencies, the GetKredit team, and Developers Admin.
+
+APF Process
+• Bank/FI selection - Credit/Operations team maps and selects suitable banks based on geographic presence, portfolio strength, customer preference, and project fit. Future: AI / Data Analytics to recommend Bank/FI after analysing the GetKredit Bank/FI database
+• Application and association - formal proposal submitted to bank APF team; documents from Project Onboarding shared for due diligence (this process should be automated)
+• Due diligence facilitation - coordinate Legal DD, Technical DD, and Regulatory DD (RERA compliance) with empanelled consultants; this will be managed by the GK credit/ops representative
+• Query management - multi-way query flow: any party (bank, DD agency, GK team, developer) can send queries to any other party through the platform to coordinate document and data requirements
+• Payment plan negotiation - customised payment plan designed and agreed between bank, developer, and GetKredit
+• APF issuance - bank issues APF approval letter; unique APF code assigned; home loan funding enabled for the project
+
+Post-APF Activities
+• Upload APF approval letter and map approved units, pricing, agreed payment plan, and developer details in the portal
+• Share APF scope, conditions, and validity with all stakeholders
+• Track APF validity and coordinate renewals with the developer
+
+Bank Query Workflow
+• Bank Representatives (Phase 2) can raise structured queries against specific APF submissions or insurance documents, addressed to the Developer SPOC (Sales Manager) and GK credit/ops representative
+• Bank queries are received in a dedicated query inbox and can be responded to with remarks and supporting documents by the relevant party
+• BD Manager and BD Executive can raise internal queries to developers on APF and insurance document discrepancies
+• All queries tracked as Open, Responded, or Resolved - timestamped and retained as audit record within the APF record
+
+5.12 Developer Onboarding
+The Developer Onboarding module provides a structured process for GetKredit's Business Development team to onboard new developer groups to the platform. This is an internal operational workflow executed by the GetKredit SPOC (i.e., BD Executive assigned by BD Manager) before a developer's projects become visible or active on the platform.
+• Background profiling - assess developer's promoter experience, project delivery history, bank APF history, debt repayment track record, and financial health (3-year balance sheet, ITR)
+• Enterprise data collection - gather group identity, promoter profiles, shareholding structure, past and ongoing projects, land bank, litigation history, KYC of promoters, and existing lender relationships
+• Data review and upload - collected documents reviewed for gaps, missing information triggers a document request from the developer; complete data uploaded to the GetKredit portal
+• Deliverable - a Developer overview document (set format, PPT/Word) created by the GetKredit SPOC summarising all collected information. Future: AI-assisted auto-generation of this profile once data is uploaded in the required format
+
+5.13 Project Onboarding
+The Project Onboarding module covers the process of completing all checks and documentation required to bring a specific project into the GetKredit system and make it available for APF and sales activities.
+• SPV data collection - collect project-specific data per checklist (legal entity, regulatory status)
+• Ownership and land title verification - verify clear title chain with no breaks; collect title deeds, 30-year title chain documents, and revenue records (Jamabandis, Mutations, etc.)
+• Regulatory approval documents - collect all statutory and regulatory approvals required for the project
+• Post-launch project data - for already-launched projects, collect construction status, project brochure, payment plan, current photographs, Sales MIS, and complete unit inventory. Note: additional Bank/FI APFs may also be required depending on the project onboarded
+• Sales MIS requirements - customer name and contact details, booking date, unit/tower/floor details, unit type, saleable area, total sale consideration, amount received, total due, payment plan, Broker details, customer KYC (PAN/Aadhaar), and home loan status
+• Data entry - all collected documents uploaded to the portal; gaps trigger document requests from the developer before finalisation
+
+5.14 Home Loan Process
+The Home Loan module manages the end-to-end process of converting interested customers from booked leads to disbursed home loans. It bridges the developer's CRM data with GetKredit's credit operations team.
+• Customer data gathering - obtain booking details from Developer CRM at regular intervals and from project site booth for direct customer engagement
+• Data conversion - collate developer data into GetKredit MIS format for calling and conversion tracking
+• Customer calling and profiling - Sales team calls customers, handles interest/non-interest/self-funding scenarios, and conducts CIBIL score checks, income verification, and asset validation
+• FI selection - select the most suitable APF-approved bank/FI for each customer profile; requires DSA agreement to be signed with the bank (provides a unique DSA code). Future: this process should be automated through AI to recommend the best FI based on customer profile and bank parameters
+• FI coordination - submit home loan application with required documents (income proof, KYC, property documents) to the selected FI's SPOC
+• Loan processing - track application stages: submission ? sanction ? documentation ? disbursement
+• Post-disbursement tracking - track outstanding amounts, follow up on pending demands, and monitor customers eligible for next demand home loans
+• Customer feedback and review - collect feedback via calls/surveys, escalate negative feedback to GK Operations, Developer SPOC, FI SPOC, or SM as appropriate
+
+5.15 Calling Process & Performance Analysis
+The Calling Process module provides a structured framework for Sales Managers to conduct and record customer calls as part of the home loan conversion effort. It includes call attempt tracking, follow-up tracking, TAT (Turnaround Time) measurement, SM performance analysis, and feedback tracking - with the goal of making sure all calls are eventually effective ones. Please refer to the detailed calling process document already shared with the team.
+
+Call Attempt Tracking
+• Each call attempt records: Assigned Calling Date, Actual Calling Date, TAT (Actual - Assigned), Call Status (Picked / Not Picked), Call Remark (Interested / Not Interested / Self-Funding), Reason (dropdown, conditional on remark), and Additional Remark. The system must align to the detailed calling process document shared by the team.
+• Post-call follow-up remark mechanism - once a call is closed, the follow-up remark enables re-calling the same customer for Home Loan at the next demand milestone
+• Additional Remark is a mandatory, decision-driving field - must capture discussion summary, customer challenges, current intent, call outcome, and next follow-up plan in 2-3 concise lines
+• Loan Process Initiated (Yes/No) and Senior Intervention Required (Yes/No) are tracked per call
+
+Follow-Up Decision Logic
+• System categorises customer intent from Additional Remark into: High Intent, Current Concern, Future Potential, or Low Priority
+• High Intent ? immediate follow-up within 12 business hours; Medium ? 1-2 days; Low ? weekly or milestone-based
+• If Loan Process Initiated = Yes: customer removed from calling queue
+• If Senior Intervention Required = Yes: auto-notification to Sales Manager, same-day escalation
+
+Calling Performance Analysis
+• Measures Sales Manager productivity: Total Calls Assigned vs Done vs Remaining per date
+• Classifies calls as Effective (picked, remark and follow-up recorded) or Non-Effective (not completed, missing remarks, no follow-up)
+• Tracks On-Time vs Delayed effective calls based on TAT adherence
+• Root cause analysis for non-effective calls: Not Done, Not Picked, No Remarks, No Follow-Up (Interested), No Follow-Up (Not Interested)
+• Tracks Recovery Conversions (Not Interested ? Interested) and File Logins (Loan Process Initiated = Yes)
+• All metrics calculated per Sales Manager per Assigned Date and tracked cumulatively over time
+
+Feedback Tracking
+• Sales Managers update calling remarks and customer responses in the Sales MIS after each calling session
+• GK Operations team analyses the full calling database to identify funding trends, common objections, broker influence, connectivity gaps, and data quality issues
+• Insights shared with developer group for transparency on customer feedback, payment milestone reactions, and red-flag escalations
+• Conversion strategies formed: customised follow-up scripts for Warm leads, self-funding conversion offers, broker coordination for pending files
+• Daily and cumulative tracking of all metrics with continuous monitoring of Warm ? Converted pipeline
+
+5.16 Master Data Configuration
+The Master module (Admin-only) allows configuration of platform-wide master data:
+• Countries, states, and cities
+• User roles and permissions
+• Lookup values used across forms (source types, lead categories, etc.)
+
+5.17 Bank / Financial Institution Portal (Phase 2)
+In Phase 2, a dedicated portal will be introduced for empanelled banks and financial institutions (FIs). GetKredit manages the bank/FI database, interest rates, and product information on the platform (not the banks directly). This module gives sales teams and credit representatives real-time visibility into the best available financing options for customers, and enables structured query management between banks, GetKredit, and developers.
+
+Core Capabilities
+• Bank onboarding - Admin-controlled registration and empanelment of banks and FIs on the platform
+• Interest rate and product management - GetKredit manages and updates current home loan interest rates (fixed and floating), loan products, eligibility, and terms on behalf of empanelled banks/FIs based on information received from them
+• Product listing - banks can define and list multiple loan products with distinct eligibility criteria, tenure options, processing fees, and terms
+• Promotional offers - time-bound special offers (e.g., festive season rate cuts, zero-processing-fee campaigns) managed by GetKredit with offer validity dates
+• Rate history - a versioned history of published interest rates and offers for audit and comparison purposes
+• Visibility controls - Admin can approve, pause, or remove bank listings and offers from public visibility
+• Credit Rep integration - published rates and offers are visible to Credit Representatives in their Bank/FI Research and Top Banks modules
+• Customer-facing display - curated bank offers can be surfaced to Sales Executives to share financing options with leads and customers
+• APF & insurance query workflow - Bank Representatives can raise formal queries to developers on APF submissions and insurance documents, with structured response and resolution tracking
+
+Bank Representative Role
+CapabilityDescriptionPublish Interest RatesAdd current home loan rates - fixed and floating - with effective dateManage Loan ProductsCreate and edit loan product profiles with tenure, eligibility, fees, and LTV ratioPost Promotional OffersPublish time-bound offers with title, description, discount details, and validity periodUpdate & WithdrawEdit or withdraw any published rate or offer in real timeRaise APF / Insurance QueriesSubmit formal queries to the developer/Admin against specific APF applications or insurance documents, with document attachment supportTrack Query StatusView and track all raised queries (Open, Responded, Resolved) within the platform
+6. Non-Functional Requirements
+
+CategoryRequirementPerformancePages must load within 3 seconds on standard broadband. Data grids must support pagination for large datasets.SecurityAll routes protected by role-based authentication. OTP-based login flow. Sensitive data (KYC documents, financial data) stored securely.ScalabilityArchitecture must support concurrent multi-tenant usage across developer organisations and brokerage firms.Browser CompatibilityMust support the last 2 versions of Chrome, Firefox, Safari, and Microsoft Edge.ResponsivenessWeb application must be mobile-responsive. Complex forms may require scrolling on small screens.AvailabilityPlatform requires active internet connectivity. No offline mode in Phase 1.File HandlingSupports upload of PDF, images (JPG/PNG), Excel, and DWG files. File size limits: 5MB-20MB per file depending on type.Data IntegrityProject context is scoped per project. All lead, customer, and booking data linked to the active project context.Third-party IntegrationPotential integration with Developer Tally (if required) to be evaluated during Phase 2 planning. Accounts & Billing module to expose data endpoints for Tally reconciliation.
+7. Key Business Rules
+• A lead must always have an assigned Sales Executive. Sales Manager assignment is mandatory for non-Sales Manager roles.
+• The Broker selection field on lead creation is conditional - it appears only when the lead source is set to 'Broker'.
+• A co-owner must provide a minimum of one government-issued ID document (Aadhaar, PAN, Driving Licence, or Passport).
+• RERA registration details are mandatory for all projects. Revised RERA fields are conditionally mandatory when 'Revised RERA' is selected.
+• All approval decisions (approve, reject, to be reviewed) require a mandatory remark.
+• Lead status follows a defined progression - status cannot be arbitrarily changed; it must follow the permitted workflow stages.
+• Each project must have a minimum of one RERA bank account configured.
+• Team members removed from a team must have their active leads transferred to another user before removal is confirmed.
+• All file uploads are validated for type and size on the client side prior to submission.
+• Location fields (latitude, longitude, address, city) on the project creation form are auto-populated via Google Maps marker interaction.
+• APF stands for Approved Project Finance - it is the formal bank/FI approval for project financing, not an application form. Each project must have at least one APF mapped before home loan processing begins.
+• A DSA (Direct Selling Agent) agreement must be signed with a bank/FI before GetKredit can process home loan applications through that institution. The DSA code issued by the bank is recorded in the platform.
+• The Additional Remark field in the Calling Process is mandatory - calls without a completed Additional Remark are classified as Non-Effective calls and impact Sales Manager performance metrics.
+• TAT (Turnaround Time) is calculated as Actual Calling Date minus Assigned Calling Date. Delayed calls are tracked separately from on-time effective calls in performance analysis.
+• If Loan Process Initiated is marked Yes for a customer, they are automatically removed from the active calling queue.
+• Senior Intervention Required = Yes triggers an immediate same-day escalation notification to the Sales Manager.
+
+8. Assumptions & Constraints
+8.1 Assumptions
+• Backend APIs will follow RESTful conventions compatible with the service layer described in the FSD.
+• OTP-based authentication is the primary login mechanism for all user roles.
+• A valid Google Maps API key will be provisioned and configured for production deployment.
+• Role permissions are additive - higher roles inherit the capabilities of lower roles unless explicitly restricted.
+• All operations are scoped to a project context. The active project ID is persisted in the user session.
+• Real-time notifications will be implemented via polling or WebSocket - implementation approach to be confirmed during technical design.
+
+8.2 Constraints
+• Phase 1 is limited to web browser access only. Native mobile apps are out of scope.
+• No offline functionality - an active internet connection is required at all times.
+• Bulk import/export functionality is limited in Phase 1. Advanced bulk operations are deferred to future releases.
+• Search functionality in Phase 1 uses basic text matching. Fuzzy or phonetic search is not included.
+• A comprehensive, full audit trail is not part of Phase 1.
+
+9. Acceptance Criteria
+The platform will be considered ready for client acceptance when the following conditions are met:
+
+ModuleAcceptance CriterionAuthenticationAll roles can log in via OTP. Unauthorised role access is blocked and redirected appropriately.Lead ManagementA lead can be created, progressed through all lifecycle stages, and closed as Booking Confirmed or Failed Lead. All scheduled activities appear in the Todo calendar.Project ManagementA project can be created through all 4 wizard steps with RERA details, tower configuration, inventory, and documents successfully saved.Customer ManagementConfirmed bookings appear in the Customer module with correct payment tracking.Approval WorkflowA booking request submitted by a Sales Executive appears in the Admin Approval queue and can be approved or rejected with a mandatory remark.Role Access ControlEach role can only access the modules and actions permitted by the access matrix. Cross-role access is blocked.TargetsTargets can be assigned to users and progress is reflected accurately in the Targets module.MISRole-specific MIS dashboards render correct operational metrics. Zoho Analytics integration endpoints are available for external report generation.APF / Home LoanAPF workflow is completable from bank selection through to APF code assignment. Home loan applications can be submitted with all required documents and tracked through disbursement stages.Calling ProcessCall attempts can be logged with all mandatory fields (Call Status, Call Remark, Reason, Additional Remark). Performance metrics (TAT, Effective/Non-Effective classification) are correctly calculated per Sales Manager.Developer OnboardingDeveloper group data can be collected, reviewed, and uploaded to the portal. Missing document requests can be raised. Developer overview document is generated.
+10. Risks & Mitigations
+
+RiskLikelihoodImpactMitigationBackend API contracts differ from FSD assumptionsMediumHighConduct API contract review session between frontend and backend teams before sprint commencement.Google Maps API key not provisioned in timeLowMediumRaise provisioning request early; use placeholder map in development.Scope creep from client change requests post-BRD sign-offHighMediumEnforce a formal change request process with impact assessment and approval before implementation.Complex role-permission matrix leads to implementation gapsMediumHighImplement automated role-based access tests as part of the QA suite.File upload limits insufficient for large project documentsLowLowValidate actual file size requirements with client and adjust backend configuration accordingly.
+11. Glossary
+TermDefinitionLeadA potential customer who has shown interest in purchasing a property.CustomerA converted lead with a confirmed and approved booking.SPOCSingle Point of Contact - the primary liaison person for a project.RERAReal Estate Regulatory Authority - India's real estate regulatory body.SPVSpecial Purpose Vehicle - a legal entity formed specifically for a project.FSIFloor Space Index - ratio of total floor area to the plot area.BHKBedroom, Hall, Kitchen - property unit configuration descriptor.APFApplication Processing Form - used for home loan and credit applications.MISManagement Information System - reporting and analytics module.Broker ARA broker in an Accounts & Receivables capacity within a brokerage firm.Site VisitA physical or virtual visit by a lead to the project site.Co-OwnerA joint property owner registered alongside the primary customer.BRDBusiness Requirements Document - this document.FSDFull Specification Document - the detailed technical and functional spec for developers.DSADirect Selling Agent - formal agreement between GetKredit and a bank/FI authorising GetKredit to source home loan applications.TATTurnaround Time - Actual Calling Date minus Assigned Calling Date.CIBILCredit Information Bureau India Ltd - India's primary credit bureau.BBABuilder Buyer Agreement - formal agreement between developer and home buyer.TPATripartite Agreement - agreement between developer, buyer, and bank for home loan.DDDue Diligence - Legal, Technical, or Regulatory verification of a project.LTVLoan-to-Value ratio - proportion of property value financed by loan.
+12. Document Sign-Off
+By signing below, the parties confirm that they have reviewed and approved the contents of this Business Requirements Document and agree that it accurately represents the business requirements for the GetKredit platform.
+
+RoleNameSignatureDateClient - Product OwnerClient - Technical LeadGetKredit - Project ManagerGetKredit - Business Analyst
+Upon signature, this document becomes the agreed baseline for Phase 1 development. Any subsequent changes must be processed through the formal Change Request procedure.
+GetKredit - Business Requirements DocumentCONFIDENTIAL  |  v1.0
+(c) 2026 GetKredit. All rights reserved.    	Page 
+

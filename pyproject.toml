@@ -1,0 +1,14 @@
+[project]
+name = "pm-ai-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "crewai[litellm]>=0.193.2",
+    "langchain>=1.2.17",
+    "langchain-chroma>=1.1.0",
+    "langchain-community>=0.4.1",
+    "langchain-text-splitters>=1.1.2",
+    "streamlit>=1.57.0",
+]
